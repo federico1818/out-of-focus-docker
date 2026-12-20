@@ -30,6 +30,7 @@ services:
             DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
         volumes:
             - ./../back:/app
+            - ./../.gcp/speech-to-text-back.json:/run/secrets/speech-to-text-back.json:ro
         command: npm run dev
         networks:
             - default
